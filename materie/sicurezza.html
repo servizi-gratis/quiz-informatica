@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz Sicurezza Informatica: CIA, phishing, firewall, MFA</title>
+  <meta name="description" content="Quiz di sicurezza informatica con domande su phishing, MFA, firewall, vulnerabilità, backup e principio del minimo privilegio.">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://servizi-gratis.github.io/quiz-informatica/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Quiz Informatica Tecnica">
+  <meta property="og:title" content="Quiz Sicurezza Informatica: CIA, phishing, firewall, MFA">
+  <meta property="og:description" content="Quiz di sicurezza informatica con domande su phishing, MFA, firewall, vulnerabilità, backup e principio del minimo privilegio.">
+  <meta property="og:url" content="https://servizi-gratis.github.io/quiz-informatica/">
+  <meta property="og:image" content="https://servizi-gratis.github.io/quiz-informatica/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quiz Sicurezza Informatica: CIA, phishing, firewall, MFA">
+  <meta name="twitter:description" content="Quiz di sicurezza informatica con domande su phishing, MFA, firewall, vulnerabilità, backup e principio del minimo privilegio.">
+  <meta name="twitter:image" content="https://servizi-gratis.github.io/quiz-informatica/assets/img/og-image.png">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" href="../assets/css/styles.css" as="style">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"CollectionPage",
+  "name":"Quiz Sicurezza Informatica: CIA, phishing, firewall, MFA",
+  "inLanguage":"it",
+  "url":"https://servizi-gratis.github.io/quiz-informatica/materie/sicurezza.html",
+  "description":"Quiz di sicurezza informatica con domande su phishing, MFA, firewall, vulnerabilità, backup e principio del minimo privilegio."
+}
+</script>
+
+</head>
+
+<body data-page="topic" data-category="Sicurezza" data-questions-path="../data/questions.json" data-site-url="https://servizi-gratis.github.io/quiz-informatica">
+<a class="skip-link" href="#main">Vai al contenuto</a>
+<header class="site-header">
+  <div class="container navbar">
+    <a class="brand" href="../index.html" aria-label="Vai alla home di Quiz Informatica Tecnica">
+      <span class="brand-mark">Q</span>
+      <span>Quiz Informatica Tecnica</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigazione principale">
+      <a class="" href="../index.html">Home</a>
+<a class="" href="../materie/reti.html">Reti</a>
+<a class="" href="../materie/sistemi-operativi.html">Sistemi operativi</a>
+<a class="" href="../materie/database.html">Database</a>
+<a class="active" href="../materie/sicurezza.html">Sicurezza</a>
+<a class="" href="../about.html">Progetto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" data-page="topic">
+  <section class="hero">
+    <div class="container">
+      <nav aria-label="breadcrumb" class="small-note" style="margin-bottom:12px"><a href="../index.html">Home</a> / Sicurezza</nav>
+      <span class="badge">Sicurezza</span>
+      <h1>Quiz Sicurezza Informatica: CIA, phishing, firewall, MFA</h1>
+      <p class="lead">La sezione sicurezza informatica offre un primo allenamento su autenticazione, difesa di rete, gestione delle vulnerabilità e buone pratiche operative. La pagina è costruita per essere utile sia come landing informativa sia come punto di accesso diretto all'allenamento pratico.</p>
+      <div class="hero-actions">
+        <a class="button" href="#quiz">Avvia quiz su Sicurezza</a>
+        <a class="button secondary" href="#browser">Vedi domande filtrate</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="container grid-2">
+      <article class="card">
+        <h2>Cosa trovi in questa sezione</h2>
+        <p>Le domande presenti coprono i concetti introduttivi più frequenti per sicurezza e possono essere usate per ripasso personale, preparazione concorsuale o costruzione di un archivio più ampio. La categorizzazione iniziale è pensata per restare semplice, ma puoi espanderla con sottotemi più specifici.</p>
+        <p>Per ottenere risultati migliori, aggiungi nel tempo domande con esempi concreti, formulazioni pulite e spiegazioni che chiariscano non solo la risposta giusta, ma anche il motivo per cui le alternative sono meno corrette o fuorvianti.</p>
+      </article>
+      <article class="card">
+        <h2>Come ampliare il dataset</h2>
+        <p>Puoi importare domande da appunti, dispense, quiz di prova o banche dati pubbliche rielaborate. L'importante è mantenere sempre coerenza nei campi del JSON: categoria, difficoltà, opzioni e spiegazione. Una base dati uniforme migliora filtraggio, ricerca interna e possibili estensioni future.</p>
+        <p>Se vuoi, puoi anche creare file separati per materia, ad esempio <span class="code-inline">data/sicurezza.json</span>, e adattare il caricamento in JavaScript per usare dataset distinti.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="container grid-2">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Quiz su Sicurezza</h2>
+            <p>Genera un set casuale usando solo le domande di questa materia. Puoi comunque restringere ulteriormente per livello o parola chiave.</p>
+          </div>
+        </div>
+        <div class="quiz-toolbar">
+          <div class="field">
+            <label for="filter-category">Materia</label>
+            <select id="filter-category">
+              <option value="Sicurezza">Sicurezza</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-difficulty">Difficoltà</label>
+            <select id="filter-difficulty">
+              <option value="all">Tutte</option>
+              <option value="facile">Facile</option>
+              <option value="medio">Media</option>
+              <option value="difficile">Difficile</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-search">Ricerca</label>
+            <input id="filter-search" type="search" placeholder="Cerca nella materia">
+          </div>
+          <div class="field">
+            <label for="filter-sort">Ordina per</label>
+            <select id="filter-sort">
+              <option value="category-asc">Predefinito</option>
+              <option value="difficulty-asc">Difficoltà crescente</option>
+              <option value="difficulty-desc">Difficoltà decrescente</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quiz-count">Domande quiz</label>
+            <input id="quiz-count" type="number" min="5" max="30" value="8">
+          </div>
+        </div>
+        <div class="results-meta">
+          <button class="button" data-start-quiz>Genera quiz</button>
+          <button class="button secondary" data-action="reset-filters">Azzera filtri</button>
+        </div>
+      </div>
+      <div class="quiz-shell">
+        <div class="notice" data-quiz-empty>Il quiz filtrato per Sicurezza apparirà qui.</div>
+        <div data-quiz-shell></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="browser">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Domande filtrate per Sicurezza</h2>
+          <p>Usa questo elenco per controllare rapidamente la qualità del dataset di partenza e individuare le aree da rafforzare con nuovi item.</p>
+        </div>
+        <div class="small-note" data-results-count>0 domande trovate</div>
+      </div>
+      <div class="question-list" data-question-list></div>
+      <div class="notice" data-empty-state hidden>Nessuna domanda disponibile per questo filtro.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <h3>Quiz Informatica Tecnica</h3>
+      <p>Sito statico per allenarsi con domande a risposta multipla su reti, sistemi operativi, database e sicurezza informatica. Progettato per GitHub Pages e pronto per essere esteso con nuove banche dati.</p>
+    </div>
+    <div>
+      <h3>Sezioni</h3>
+      <ul>
+        <li><a href="../index.html#quiz">Allenamento rapido</a></li>
+        <li><a href="../index.html#browser">Catalogo domande</a></li>
+        <li><a href="../about.html">Guida al progetto</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Aggiornamenti</h3>
+      <ul>
+        <li>Ultima revisione: aprile 2026</li>
+        <li><span data-current-year></span> • static site</li>
+        <li>SEO di base incluso</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>

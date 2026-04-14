@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guida al progetto | Simulatore Quiz Concorso</title>
+  <meta name="description" content="Come funziona il simulatore statico per GitHub Pages: formato JSON, persistenza locale, ripresa sessione, timer e penalità.">
+  <meta name="theme-color" content="#091223">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://servizi-gratis.github.io/quiz-informatica/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Simulatore Quiz Concorso">
+  <meta property="og:title" content="Guida al progetto | Simulatore Quiz Concorso">
+  <meta property="og:description" content="Come funziona il simulatore statico per GitHub Pages: formato JSON, persistenza locale, ripresa sessione, timer e penalità.">
+  <meta property="og:url" content="https://servizi-gratis.github.io/quiz-informatica/about.html">
+  <meta property="og:image" content="https://servizi-gratis.github.io/quiz-informatica/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Guida al progetto | Simulatore Quiz Concorso">
+  <meta name="twitter:description" content="Come funziona il simulatore statico per GitHub Pages: formato JSON, persistenza locale, ripresa sessione, timer e penalità.">
+  <meta name="twitter:image" content="https://servizi-gratis.github.io/quiz-informatica/assets/img/og-image.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/css/styles.css" as="style">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"AboutPage",
+  "name":"Guida al progetto del simulatore quiz",
+  "inLanguage":"it",
+  "description":"Documentazione del sito statico con GitHub Pages, persistenza locale, simulazione concorso e formato JSON supportato."
+}
+</script>
+</head>
+<body data-page="about" data-questions-path="./data/questions.json" data-site-url="https://servizi-gratis.github.io/quiz-informatica">
+<a class="skip-link" href="#main">Vai al contenuto</a>
+<header class="site-header">
+  <div class="container navbar">
+    <a class="brand" href="index.html" aria-label="Vai alla home di Simulatore Quiz Concorso">
+      <span class="brand-mark">Q</span>
+      <span>Simulatore Quiz Concorso</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigazione principale">
+      <a class="" href="index.html">Home</a>
+<a class="" href="materie/abilita-di-ragionamento-critico-verbale.html">Critico-verbale</a>
+<a class="" href="materie/abilita-di-ragionamento-logico-matematico.html">Logico-matematico</a>
+<a class="" href="materie/abilita-logico-deduttive.html">Logico-deduttive</a>
+<a class="" href="materie/diritto-amministrativo.html">Diritto amm.</a>
+<a class="" href="materie/ordinamento-organizzazione-e-contabilita-degli-enti-locali.html">Enti locali</a>
+<a class="active" href="about.html">Progetto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="content-page">
+  <section class="hero hero-topic">
+    <div class="container">
+      <span class="eyebrow">Documentazione rapida</span>
+      <h1>Come funziona il sito e come personalizzarlo</h1>
+      <p class="lead">Il progetto è stato predisposto per GitHub Pages, usa una banca dati JSON locale e salva nel browser progressi, errori, corrette, storico sessioni e sessione in corso.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container content-grid">
+      <article class="glass-card prose">
+        <h2>Formato JSON supportato</h2>
+        <p>Il loader accetta direttamente il formato reale del dataset, senza conversioni manuali preventive. Ogni domanda può avere campi come:</p>
+<pre><code>[
+  {
+    "numero": 1,
+    "materia": "Abilità di ragionamento critico‐verbale",
+    "domanda": "Testo della domanda",
+    "A": "Prima opzione",
+    "B": "Seconda opzione",
+    "C": "Terza opzione",
+    "risposta_corretta": "A",
+    "fonte": "Roma Capitale - Banca dati dei quesiti"
+  }
+]</code></pre>
+        <p>Il motore normalizza automaticamente questi campi in una struttura interna uniforme per gestire catalogo, sessioni, timer, storico e statistiche.</p>
+
+        <h2>Persistenza locale</h2>
+        <p>Il sito non usa backend né cloud. Tutto viene salvato in <span class="code-inline">localStorage</span>:</p>
+        <ul>
+          <li>domande già viste</li>
+          <li>quali hai risposto correttamente o in modo errato</li>
+          <li>quali hai lasciato in bianco</li>
+          <li>storico delle sessioni concluse</li>
+          <li>sessione attiva da riprendere dopo la chiusura del browser</li>
+        </ul>
+
+        <h2>Modalità disponibili</h2>
+        <p><strong>Allenamento</strong>: mostra subito l’esito della risposta e ti permette di consolidare la memoria con feedback immediato.</p>
+        <p><strong>Simulazione concorso</strong>: nessun feedback immediato, timer centrale, navigazione tra i quesiti, penalità configurabili e correzione finale.</p>
+
+        <h2>GitHub Pages</h2>
+        <p>Per pubblicare il sito ti basta caricare il repository su GitHub e attivare Pages. Il progetto include già il workflow di deploy e il file <span class="code-inline">.nojekyll</span>.</p>
+      </article>
+
+      <aside class="glass-card prose">
+        <h2>Cosa puoi cambiare facilmente</h2>
+        <ul>
+          <li>sostituire <span class="code-inline">data/questions.json</span> con un altro dataset nello stesso formato</li>
+          <li>aggiornare i titoli SEO e i testi delle pagine materia</li>
+          <li>modificare i valori predefiniti di timer e penalità</li>
+          <li>aggiungere nuove pagine statiche indicizzabili</li>
+        </ul>
+
+        <h2>SEO già impostata</h2>
+        <ul>
+          <li>titoli e description per home, guida e materie</li>
+          <li>Open Graph e Twitter card</li>
+          <li>sitemap.xml e robots.txt</li>
+          <li>pagine statiche per categoria</li>
+          <li>struttura semantica pulita</li>
+        </ul>
+
+        <h2>Nota pratica</h2>
+        <p>Prima della pubblicazione sostituisci il placeholder <span class="code-inline">https://servizi-gratis.github.io/quiz-informatica</span> con il tuo URL GitHub Pages reale, così canonical, sitemap e metadati social punteranno al dominio corretto.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h3>Simulatore Quiz Concorso</h3>
+      <p>Sito statico per GitHub Pages con simulazioni, timer e storico locale persistente.</p>
+    </div>
+    <div>
+      <h3>Collegamenti</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#configuratore">Configuratore</a></li>
+        <li><a href="index.html#browser">Catalogo</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Dataset</h3>
+      <ul>
+        <li>2500 quesiti</li>
+        <li>Formato JSON diretto</li>
+        <li>Storico locale</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

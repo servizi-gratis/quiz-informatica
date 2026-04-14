@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulatore Quiz Concorso | Allenamento, simulazione e progressi locali</title>
+  <meta name="description" content="Sito statico per GitHub Pages con simulazioni concorso, timer, penalità, ripresa sessione e tracciamento locale di errori, corrette e domande svolte.">
+  <meta name="theme-color" content="#091223">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://servizi-gratis.github.io/quiz-informatica/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Simulatore Quiz Concorso">
+  <meta property="og:title" content="Simulatore Quiz Concorso | Allenamento, simulazione e progressi locali">
+  <meta property="og:description" content="Sito statico per GitHub Pages con simulazioni concorso, timer, penalità, ripresa sessione e tracciamento locale di errori, corrette e domande svolte.">
+  <meta property="og:url" content="https://servizi-gratis.github.io/quiz-informatica/">
+  <meta property="og:image" content="https://servizi-gratis.github.io/quiz-informatica/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Simulatore Quiz Concorso | Allenamento, simulazione e progressi locali">
+  <meta name="twitter:description" content="Sito statico per GitHub Pages con simulazioni concorso, timer, penalità, ripresa sessione e tracciamento locale di errori, corrette e domande svolte.">
+  <meta name="twitter:image" content="https://servizi-gratis.github.io/quiz-informatica/assets/img/og-image.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/css/styles.css" as="style">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"Simulatore Quiz Concorso",
+  "url":"https://servizi-gratis.github.io/quiz-informatica/",
+  "inLanguage":"it",
+  "description":"Simulatore quiz per concorsi con sessioni locali, timer, penalità e tracciamento dei progressi nel browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Le sessioni vengono salvate online?","acceptedAnswer":{"@type":"Answer","text":"No. Progressi, errori e sessione attiva vengono mantenuti solo nel browser locale tramite localStorage, senza cloud o backend."}},
+    {"@type":"Question","name":"Posso riprendere una simulazione dopo aver chiuso il browser?","acceptedAnswer":{"@type":"Answer","text":"Sì. Il sito salva la sessione locale in corso e, se il tempo residuo lo consente, ti propone di riprenderla al successivo accesso."}},
+    {"@type":"Question","name":"Come sono strutturate le domande?","acceptedAnswer":{"@type":"Answer","text":"Il loader supporta il formato con campi numero, materia, domanda, opzioni A B C e risposta_corretta, così puoi usare la banca dati senza doverla convertire a mano."}},
+    {"@type":"Question","name":"Posso allenarmi solo sulle domande sbagliate?","acceptedAnswer":{"@type":"Answer","text":"Sì. Il simulatore permette di creare sessioni pescando da tutte le domande, solo da quelle sbagliate, mai viste o già svolte correttamente."}}
+  ]
+}
+</script>
+</head>
+<body data-page="home" data-questions-path="./data/questions.json" data-site-url="https://servizi-gratis.github.io/quiz-informatica">
+<a class="skip-link" href="#main">Vai al contenuto</a>
+<header class="site-header">
+  <div class="container navbar">
+    <a class="brand" href="index.html" aria-label="Vai alla home di Simulatore Quiz Concorso">
+      <span class="brand-mark">Q</span>
+      <span>Simulatore Quiz Concorso</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigazione principale">
+      <a class="active" href="index.html">Home</a>
+<a class="" href="materie/abilita-di-ragionamento-critico-verbale.html">Critico-verbale</a>
+<a class="" href="materie/abilita-di-ragionamento-logico-matematico.html">Logico-matematico</a>
+<a class="" href="materie/abilita-logico-deduttive.html">Logico-deduttive</a>
+<a class="" href="materie/diritto-amministrativo.html">Diritto amm.</a>
+<a class="" href="materie/ordinamento-organizzazione-e-contabilita-degli-enti-locali.html">Enti locali</a>
+<a class="" href="about.html">Progetto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero-home">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">GitHub Pages • banca dati JSON • persistenza locale</span>
+        <h1>Allenamento e simulazione concorso con timer, penalità e ripresa sessione.</h1>
+        <p class="lead">Il sito usa una banca dati locale in formato JSON e salva nel browser domande svolte, errori, corrette, sessioni concluse e sessione in corso. Puoi pescare da tutto l’archivio o solo dalle domande sbagliate, mai viste o già risolte.</p>
+        <div class="hero-actions">
+          <a class="button" href="#configuratore">Configura una sessione</a>
+          <a class="button secondary" href="#browser">Sfoglia il catalogo</a>
+          <a class="button ghost" href="about.html">Guida al progetto</a>
+        </div>
+        <div class="hero-badges">
+          <span class="tag">Timer personalizzabile</span>
+          <span class="tag">Punteggi e penalità</span>
+          <span class="tag">Storico locale</span>
+          <span class="tag">Ripresa simulazione</span>
+        </div>
+      </div>
+      <aside class="dashboard-panel">
+        <div class="panel-head">
+          <h2>I tuoi numeri locali</h2>
+          <p>Salvati solo su questo dispositivo.</p>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card">
+            <span class="stat-label">Domande viste</span>
+            <strong class="stat-value" data-stat="seen">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Risposte corrette</span>
+            <strong class="stat-value" data-stat="correct">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Risposte errate</span>
+            <strong class="stat-value" data-stat="wrong">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Accuratezza</span>
+            <strong class="stat-value" data-stat="accuracy">0%</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Sessioni concluse</span>
+            <strong class="stat-value" data-stat="sessions">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Domande ancora sbagliate</span>
+            <strong class="stat-value" data-stat="questions-with-errors">0</strong>
+          </article>
+        </div>
+        <div class="local-note">
+          <strong>Privacy locale.</strong> Nessun login, nessun backend, nessun cloud: il monitoraggio usa solo localStorage del browser.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="resume-section" data-resume-panel hidden>
+    <div class="container">
+      <div class="glass-card resume-card" data-resume-content></div>
+    </div>
+  </section>
+
+  <section class="overview">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Dataset attivo</span>
+          <h2>Archivio domande già pronto per essere somministrato</h2>
+          <p>Il simulatore è stato adattato al formato reale del file JSON con campi <span class="code-inline">numero</span>, <span class="code-inline">materia</span>, <span class="code-inline">domanda</span>, <span class="code-inline">A/B/C</span>, <span class="code-inline">risposta_corretta</span> e <span class="code-inline">fonte</span>.</p>
+        </div>
+        <div class="dataset-pill" data-dataset-meta>2500 quesiti caricati</div>
+      </div>
+      <div class="topic-grid">
+        
+        <article class="glass-card topic-card">
+          <div class="topic-top">
+            <span class="pill">312 quesiti</span>
+            <span class="pill subtle">pagina dedicata</span>
+          </div>
+          <h3>Critico-verbale</h3>
+          <p>Allenati con quesiti di ragionamento critico-verbale, analogie, negazioni logiche, comprensione e relazioni semantiche.</p>
+          <a class="button secondary small" href="materie/abilita-di-ragionamento-critico-verbale.html">Apri sezione</a>
+        </article>
+
+        <article class="glass-card topic-card">
+          <div class="topic-top">
+            <span class="pill">312 quesiti</span>
+            <span class="pill subtle">pagina dedicata</span>
+          </div>
+          <h3>Logico-matematico</h3>
+          <p>Simulazioni e allenamento su percentuali, proporzioni, probabilità, calcolo rapido e quesiti logico-matematici.</p>
+          <a class="button secondary small" href="materie/abilita-di-ragionamento-logico-matematico.html">Apri sezione</a>
+        </article>
+
+        <article class="glass-card topic-card">
+          <div class="topic-top">
+            <span class="pill">312 quesiti</span>
+            <span class="pill subtle">pagina dedicata</span>
+          </div>
+          <h3>Logico-deduttive</h3>
+          <p>Esercitati con deduzioni, sequenze, ordinamenti, relazioni e problemi di logica deduttiva per concorsi.</p>
+          <a class="button secondary small" href="materie/abilita-logico-deduttive.html">Apri sezione</a>
+        </article>
+
+        <article class="glass-card topic-card">
+          <div class="topic-top">
+            <span class="pill">814 quesiti</span>
+            <span class="pill subtle">pagina dedicata</span>
+          </div>
+          <h3>Diritto amm.</h3>
+          <p>Allenamento e simulazione su diritto amministrativo: procedimento, atti, trasparenza, accesso, responsabilità e PA.</p>
+          <a class="button secondary small" href="materie/diritto-amministrativo.html">Apri sezione</a>
+        </article>
+
+        <article class="glass-card topic-card">
+          <div class="topic-top">
+            <span class="pill">750 quesiti</span>
+            <span class="pill subtle">pagina dedicata</span>
+          </div>
+          <h3>Enti locali</h3>
+          <p>Quiz e simulazioni su ordinamento, organizzazione e contabilità degli enti locali, organi, TUEL e bilancio.</p>
+          <a class="button secondary small" href="materie/ordinamento-organizzazione-e-contabilita-degli-enti-locali.html">Apri sezione</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="configuratore" class="workspace">
+    <div class="container workspace-grid">
+      <div class="glass-card setup-card">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Configuratore</span>
+            <h2>Crea la tua sessione</h2>
+            <p>Definisci materia, pool domande, numero quesiti, tempo, punteggio e penalità. Il simulatore salva tutto in locale e può riprendere la sessione anche dopo la chiusura del browser.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="filter-category">Materia</label>
+            <select id="filter-category">
+              <option value="all">Tutte le materie</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-pool">Pool domande</label>
+            <select id="filter-pool">
+              <option value="all">Tutte le domande</option>
+              <option value="wrong-only">Solo quelle sbagliate</option>
+              <option value="unseen-only">Solo mai viste</option>
+              <option value="correct-only">Solo già risolte correttamente</option>
+              <option value="never-correct">Mai risolte correttamente</option>
+            </select>
+          </div>
+          <div class="field field-span-2">
+            <label for="filter-search">Ricerca libera</label>
+            <input id="filter-search" type="search" placeholder="Cerca una parola nel testo, nelle opzioni o nella fonte">
+          </div>
+
+          <div class="field">
+            <label for="quiz-count">Numero di domande</label>
+            <input id="quiz-count" type="number" min="1" max="2500" value="20">
+          </div>
+          <div class="field">
+            <label for="quiz-mode">Modalità</label>
+            <select id="quiz-mode">
+              <option value="practice">Allenamento</option>
+              <option value="simulation">Simulazione concorso</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quiz-time">Tempo totale (minuti)</label>
+            <input id="quiz-time" type="number" min="0" max="240" value="30">
+          </div>
+
+          <div class="field">
+            <label for="score-correct">Punti per risposta corretta</label>
+            <input id="score-correct" type="number" min="0" step="0.25" value="1">
+          </div>
+          <div class="field">
+            <label for="penalty-wrong">Penalità risposta sbagliata</label>
+            <input id="penalty-wrong" type="number" min="0" step="0.25" value="0.33">
+          </div>
+          <div class="field">
+            <label for="penalty-blank">Penalità risposta non data</label>
+            <input id="penalty-blank" type="number" min="0" step="0.25" value="0">
+          </div>
+        </div>
+
+        <div class="setup-meta">
+          <div class="hint" data-pool-size>Pool disponibile: 0 domande</div>
+          <div class="setup-actions">
+            <button class="button" data-action="start-session">Avvia sessione</button>
+            <button class="button secondary" data-action="reset-filters">Ripristina filtri</button>
+            <button class="button ghost" data-action="clear-progress">Azzera progressi locali</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="session-column">
+        <div class="glass-card session-shell">
+          <div class="notice" data-session-empty>La sessione comparirà qui appena avvii un allenamento o una simulazione.</div>
+          <div data-session-shell></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="browser" class="browser-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Catalogo</span>
+          <h2>Sfoglia il dataset filtrato</h2>
+          <p>Puoi controllare il testo delle domande, verificare la risposta corretta e vedere come stai andando su ogni item grazie allo storico locale.</p>
+        </div>
+        <div class="dataset-pill" data-results-count>0 domande</div>
+      </div>
+      <div class="question-list" data-question-list></div>
+      <div class="notice" data-empty-state hidden>Nessuna domanda corrisponde ai filtri attuali.</div>
+      <div class="more-wrap">
+        <button class="button secondary small" data-action="more-browser" hidden>Mostra altre domande</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="analytics">
+    <div class="container analytics-grid">
+      <article class="glass-card">
+        <div class="section-head compact">
+          <div>
+            <span class="section-kicker">Ripasso mirato</span>
+            <h2>Domande da rivedere</h2>
+          </div>
+        </div>
+        <div class="table-wrap" data-weak-areas hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>Materia</th>
+                <th>Domanda</th>
+                <th>Tentativi</th>
+                <th>Errori</th>
+              </tr>
+            </thead>
+            <tbody data-weak-table></tbody>
+          </table>
+        </div>
+        <div class="notice" data-weak-empty>Quando inizierai a fare quiz, qui compariranno le domande più problematiche.</div>
+      </article>
+
+      <article class="glass-card">
+        <div class="section-head compact">
+          <div>
+            <span class="section-kicker">Prestazioni</span>
+            <h2>Andamento per materia</h2>
+          </div>
+        </div>
+        <div class="performance-grid" data-category-performance></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="history">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Storico locale</span>
+          <h2>Ultime sessioni concluse</h2>
+          <p>Lo storico è salvato nel browser: utile per monitorare miglioramenti, capire quali pool funzionano meglio e rilanciare una nuova sessione partendo dagli errori.</p>
+        </div>
+      </div>
+      <div class="glass-card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Modalità</th>
+              <th>Materia</th>
+              <th>Quesiti</th>
+              <th>Corrette</th>
+              <th>Errate</th>
+              <th>Blank</th>
+              <th>Punteggio</th>
+            </tr>
+          </thead>
+          <tbody data-session-history></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h3>Simulatore Quiz Concorso</h3>
+      <p>Simulatore statico per GitHub Pages con timer, penalità, sessione locale persistente e catalogo domande filtrabile.</p>
+    </div>
+    <div>
+      <h3>Sezioni</h3>
+      <ul>
+        <li><a href="#configuratore">Configuratore</a></li>
+        <li><a href="#browser">Catalogo</a></li>
+        <li><a href="about.html">Guida</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Dataset</h3>
+      <ul>
+        <li>2500 quesiti totali</li>
+        <li>5 materie indicizzabili</li>
+        <li>Persistenza solo locale</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
